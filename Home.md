@@ -27,9 +27,9 @@ Session还提供一个key-value map用于保存自定义的信息。
 ### Socket服务
 Socket服务被我封装在`service.go`内。需要注册一下事件，分别处理收到消息，连接，断线：
 
-- RegOnMessageHandler(func(s *zero.Session, msg *zero.Message))
-- RegOnConnectHandler(func(s *zero.Session))
-- RegOnDisconnectHandler(func(s *zero.Session, err error))
+- RegMessageHandler(func(s *zero.Session, msg *zero.Message))
+- RegConnectHandler(func(s *zero.Session))
+- RegDisconnectHandler(func(s *zero.Session, err error))
 
 当服务启动时，启动一个协程`acceptHandler`监听连接，直到stopCh接收到数据时，停止服务。
 
